@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ControlArc</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+
+<!-- ONBOARDING SCREEN -->
+<div id="onboarding" class="onboarding hidden">
+  <div class="onboarding__slides">
+    <div class="onboarding__slide active" data-slide="0">
+      <div class="onboarding__icon">⚡</div>
+      <h1 class="onboarding__title">Welcome to ControlArc</h1>
+      <p class="onboarding__text">Your browser, your rules. Every setting at your fingertips.</p>
+    </div>
+    <div class="onboarding__slide" data-slide="1">
+      <div class="onboarding__icon">🔒</div>
+      <h1 class="onboarding__title">One-Click Privacy</h1>
+      <p class="onboarding__text">Control cookies, location, camera, mic, and more — no more digging through settings.</p>
+    </div>
+    <div class="onboarding__slide" data-slide="2">
+      <div class="onboarding__icon">🌐</div>
+      <h1 class="onboarding__title">Works Everywhere</h1>
+      <p class="onboarding__text">Chrome, Edge, Firefox & more. Built by suryapaul01 — Open source & free.</p>
+    </div>
+  </div>
+  <div class="onboarding__dots">
+    <span class="onboarding__dot active"></span>
+    <span class="onboarding__dot"></span>
+    <span class="onboarding__dot"></span>
+  </div>
+  <button id="onboarding-next" class="btn btn--primary btn--full">Next →</button>
+</div>
+
+<!-- MAIN POPUP -->
+<div id="app" class="app hidden">
+
+  <!-- HEADER -->
+  <header class="header">
+    <div class="header__brand">
+      <div class="header__logo-wrap">
+        <div class="header__logo-bg"></div>
+        <div class="header__logo-ring"></div>
+        <img src="icons/icon48.png" alt="ControlArc" class="header__logo" />
+      </div>
+      <div>
+        <h1 class="header__title">ControlArc</h1>
+        <span class="header__tagline">Settings for your browser</span>
+      </div>
+    </div>
+    <div class="header__actions">
+      <a href="options.html" target="_blank" class="header__icon-btn" title="Open Full Settings">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+      </a>
+    </div>
+  </header>
+
+  <!-- SEARCH BAR -->
+  <div class="search-wrap">
+    <svg class="search-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+    <input id="search-input" type="text" class="search-input" placeholder="Search settings, shortcuts…" autocomplete="off" />
+    <kbd class="search-kbd">/</kbd>
+  </div>
+
+  <!-- SMART ACTIONS BAR -->
+  <div class="smart-actions">
+    <button class="smart-btn" data-action="quick-clean" title="Clear cache and cookies">
+      <span class="smart-btn__emoji">🧹</span>
+      <span>Clean</span>
+    </button>
+    <button class="smart-btn" data-action="go-private" title="Toggle max privacy mode — activates all privacy toggles">
+      <span class="smart-btn__emoji">🔒</span>
+      <span>Private</span>
+    </button>
+    <button class="smart-btn" data-action="boost-perf" title="Toggle speed boost — blocks images, clears cache">
+      <span class="smart-btn__emoji">⚡</span>
+      <span>Speed</span>
+    </button>
+    <button class="smart-btn" data-action="reset-all" title="Reset all settings to browser defaults">
+      <span class="smart-btn__emoji">🔄</span>
+      <span>Reset</span>
+    </button>
+    <button class="smart-btn" data-action="export-settings" title="Export settings as JSON">
+      <span class="smart-btn__emoji">📤</span>
+      <span>Export</span>
+    </button>
+  </div>
+
+  <!-- PRIVACY SCORE BANNER -->
+  <div class="score-banner" id="score-banner">
+    <div class="score-ring-wrap">
+      <svg class="score-ring" viewBox="0 0 60 60" width="62" height="62">
+        <circle class="score-ring__bg" cx="30" cy="30" r="24" />
+        <circle id="score-arc" class="score-ring__arc" cx="30" cy="30" r="24"
+          stroke-dasharray="151" stroke-dashoffset="151" />
+      </svg>
+      <div class="score-center">
+        <span id="score-value" class="score-value">--</span>
+      </div>
+    </div>
+    <div class="score-info">
+      <div id="score-label" class="score-label">Privacy Score</div>
+      <div id="score-sub" class="score-sub">Calculating…</div>
+      <div class="score-bar-wrap">
+        <div id="score-bar" class="score-bar" style="width:0%"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PINNED FAVORITES -->
+  <div class="pinned-panel" id="pinned-panel-wrap" style="display:none">
+    <div class="pinned-panel__header">
+      <span>📌 Favorites</span>
+    </div>
+    <div id="pinned-list" class="pinned-list">
+      <p class="pinned-empty">Pin toggles to see them here</p>
+    </div>
+  </div>
+
+  <!-- CATEGORY TABS -->
+  <nav class="tabs" id="tabs-nav">
+    <button class="tab active" data-tab="privacy">🔒 Privacy</button>
+    <button class="tab" data-tab="site">🌍 This Site</button>
+    <button class="tab" data-tab="network">🌐 Network</button>
+    <button class="tab" data-tab="appearance">🎨 Look</button>
+    <button class="tab" data-tab="notifications">🔔 Notifs</button>
+    <button class="tab" data-tab="clear">🧹 Clear</button>
+    <button class="tab" data-tab="advanced">⚙️ More</button>
+  </nav>
+
+  <!-- TAB PANELS -->
+  <div class="tab-panels">
+
+    <!-- PRIVACY TAB -->
+    <div class="tab-panel active" id="panel-privacy">
+      <div class="panel-actions">
+        <button id="max-privacy-btn" class="btn btn--gradient btn--full">🛡️ Max Privacy Mode</button>
+      </div>
+      <div class="toggle-grid" id="privacy-toggles"></div>
+    </div>
+
+    <!-- THIS SITE TAB -->
+    <div class="tab-panel" id="panel-site">
+      <div id="site-panel-content">
+        <!-- dynamically filled -->
+      </div>
+    </div>
+
+    <!-- NETWORK TAB -->
+    <div class="tab-panel" id="panel-network">
+      <div class="toggle-grid" id="network-toggles"></div>
+      <div class="info-cards">
+        <div class="info-card" id="ip-card">
+          <span class="info-card__label">Your IP Address</span>
+          <span id="current-ip" class="info-card__value">Loading...</span>
+        </div>
+        <div class="link-card" data-url="chrome://settings/security">
+          <span>🔐 DNS &amp; Security Settings</span>
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M7 17 17 7M7 7h10v10"/></svg>
+        </div>
+        <div class="link-card" data-url="chrome://settings/system">
+          <span>🌐 Proxy Settings</span>
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M7 17 17 7M7 7h10v10"/></svg>
+        </div>
+      </div>
+    </div>
+
+    <!-- APPEARANCE TAB -->
+    <div class="tab-panel" id="panel-appearance">
+      <div class="setting-row">
+        <span class="setting-label">Color Theme</span>
+        <div class="theme-btns">
+          <button class="theme-btn active" data-theme="dark">🌙 Dark</button>
+          <button class="theme-btn" data-theme="light">☀️ Light</button>
+        </div>
+      </div>
+      <div class="setting-row">
+        <span class="setting-label">Font Size</span>
+        <div class="theme-btns">
+          <button class="size-btn" data-size="small">S</button>
+          <button class="size-btn active" data-size="medium">M</button>
+          <button class="size-btn" data-size="large">L</button>
+        </div>
+      </div>
+      <div class="setting-row">
+        <span class="setting-label">Tab Zoom Level</span>
+        <div class="zoom-control">
+          <button id="zoom-out" class="zoom-btn">−</button>
+          <span id="zoom-value" class="zoom-value">100%</span>
+          <button id="zoom-in" class="zoom-btn">+</button>
+          <button id="zoom-reset" class="zoom-btn zoom-btn--reset">↺</button>
+        </div>
+      </div>
+      <div class="link-card" data-url="chrome://flags" style="margin-top:8px">
+        <span>🚩 Experimental Flags</span>
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M7 17 17 7M7 7h10v10"/></svg>
+      </div>
+    </div>
+
+    <!-- NOTIFICATIONS TAB -->
+    <div class="tab-panel" id="panel-notifications">
+      <div class="panel-actions">
+        <button id="block-all-notifs" class="btn btn--danger btn--full">🚫 Block All Notifications</button>
+      </div>
+      <div id="notif-sites-list" class="notif-sites-list">
+        <p class="empty-state">Click a tab to load notification permissions.</p>
+      </div>
+    </div>
+
+    <!-- CLEAR DATA TAB -->
+    <div class="tab-panel" id="panel-clear">
+      <div class="time-range-row">
+        <span class="setting-label">Time Range</span>
+        <select id="time-range" class="select">
+          <option value="3600000">Last hour</option>
+          <option value="86400000">Last 24 hours</option>
+          <option value="604800000">Last 7 days</option>
+          <option value="0" selected>All time</option>
+        </select>
+      </div>
+      <div class="clear-grid">
+        <button class="clear-btn" data-type="cookies">🍪 Cookies</button>
+        <button class="clear-btn" data-type="cache">🗂️ Cache</button>
+        <button class="clear-btn" data-type="history">📜 History</button>
+        <button class="clear-btn" data-type="passwords">🔐 Passwords</button>
+        <button class="clear-btn" data-type="autofill">📋 Autofill</button>
+        <button class="clear-btn clear-btn--danger" data-type="all">☢️ Clear Everything</button>
+      </div>
+    </div>
+
+    <!-- ADVANCED TAB -->
+    <div class="tab-panel" id="panel-advanced">
+      <div class="advanced-grid" id="advanced-links"></div>
+    </div>
+
+  </div>
+
+  <!-- SEARCH RESULTS OVERLAY -->
+  <div id="search-results" class="search-results hidden">
+    <div id="search-results-list"></div>
+    <p id="search-no-results" class="search-no-results hidden">No results found. Try a different keyword.</p>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <span>Made with ♥ by suryapaul01</span>
+    <div class="footer__links">
+      <a href="https://github.com/suryapaul01" target="_blank">⭐ GitHub</a>
+      <a href="https://github.com/suryapaul01/controlarc/issues" target="_blank">🐛 Bug</a>
+      <span class="footer__version">v1.0.0</span>
+    </div>
+  </footer>
+
+</div>
+
+<!-- CONFIRM MODAL -->
+<div id="confirm-modal" class="modal hidden">
+  <div class="modal__backdrop"></div>
+  <div class="modal__box">
+    <h3 id="modal-title" class="modal__title">Confirm</h3>
+    <p id="modal-body" class="modal__body"></p>
+    <div class="modal__actions">
+      <button id="modal-cancel" class="btn btn--ghost">Cancel</button>
+      <button id="modal-confirm" class="btn btn--danger">Confirm</button>
+    </div>
+  </div>
+</div>
+
+<script type="module" src="popup.js"></script>
+</body>
+</html>

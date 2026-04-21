@@ -1,0 +1,50 @@
+{
+  "manifest_version": 3,
+  "name": "ControlArc - Settings For Your Browser",
+  "short_name": "ControlArc",
+  "version": "1.0.0",
+  "description": "All your browser settings, one beautiful panel. Privacy controls, one-click cleanup, per-site overrides & more.",
+  "author": "suryapaul01",
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    },
+    "default_title": "ControlArc"
+  },
+  "options_page": "options.html",
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "permissions": [
+    "privacy",
+    "storage",
+    "tabs",
+    "cookies",
+    "browsingData",
+    "notifications",
+    "contentSettings",
+    "management",
+    "activeTab"
+  ],
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'self'"
+  },
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "controlarc@suryapaul01.dev",
+      "strict_min_version": "109.0"
+    }
+  }
+}
